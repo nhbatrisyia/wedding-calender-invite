@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Adding to Calendar...</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container { max-width: 400px; padding: 20px; }
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        p { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Adding to Calendar...</h1>
+        <p>Your calendar file is downloading. Please wait...</p>
+    </div>
+    <script>
+        const ics = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+DTSTART:20251214T000000Z
+DTEND:20251214T040000Z
+DTSTAMP:20251108T000000Z
+UID:wedding-batrisyia-farqhan-20251214@weddingcalendar.com
+SUMMARY:IJAB & QABUL: BATRISYIA DAN FARQHAN
+LOCATION:Ghazi House, Hulu Langat, Selangor
+DESCRIPTION:
+STATUS:CONFIRMED
+SEQUENCE:0
+BEGIN:VALARM
+TRIGGER:-PT24H
+ACTION:DISPLAY
+DESCRIPTION:Reminder: IJAB & QABUL tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+        
+        const blob = new Blob([ics], { type: 'text/calendar' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'wedding-invite.ics';
+        a.click();
+    </script>
+</body>
+</html>
